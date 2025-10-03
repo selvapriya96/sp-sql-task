@@ -1,0 +1,76 @@
+1. Retrieve all customers who have placed an order in the last 30 days
+     SELECT DISTINCT customers.id, customers.name, customers.email
+     FROM customers
+     JOIN orders ON customers.id = orders.customer_id
+     WHERE orders.order_date >= 2025-09-2;
+
+
+
+2.Get the total amount of all orders placed by each customer.
+    SELECT customers.name, SUM(orderss.total_amount) AS total_spent
+    FROM customers 
+    JOIN orderss ON customers.id = orderss.customer_id
+    GROUP BY customers.id, customers.name;
+
+
+3.Update the price of Product C to 45.00.
+    SELECT * FROM ecommerce.products;
+    UPDATE products
+    SET price = 45.00
+    WHERE id = 3;
+
+
+4.Add a new column discount to the products table.
+    SELECT * FROM ecommerce.products; 
+    ALTER TABLE products
+    ADD COLUMN discount DECIMAL(5,2) DEFAULT 0.00;
+
+
+
+5.Retrieve the top 3 products with the highest price.
+    SELECT id, name, price
+    FROM products
+    ORDER BY price DESC
+    LIMIT 3;
+
+
+6.Get the names of customers who have ordered Product A.
+    SELECT DISTINCT customers.name
+    FROM customers 
+    JOIN orderss ON customers.id = orderss.customer_id 
+    JOIN order_items ON orderss.id = order_items.order_id
+    JOIN products ON order_items.product_id = products.id
+    WHERE products.name = 'Product A';
+
+
+7.Join orders and customers to retrieve customer name and order date
+    SELECT customers.name, orderss.order_date, orderss.total_amount
+    FROM orderss
+    JOIN customers ON orderss.customer_id = customers.id
+    LIMIT 0, 400;
+
+
+8.Retrieve orders with a total amount greater than 150
+    SELECT orderss.id, customers.name, orderss.total_amount, orderss.order_date
+    FROM orderss 
+    JOIN customers ON orderss.customer_id = customers.id
+    WHERE orderss.total_amount > 150.00;
+
+
+
+9.Normalize orders with order_items (already created)
+    SELECT * FROM ecommerce.order_items;
+    INSERT INTO order_items (order_id, product_id, quantity) VALUES
+    (1, 1, 2),
+    (2, 2, 1),
+    (2, 3, 1), 
+    (4, 4, 1);
+
+
+
+10. Retrieve the average total of all orders
+     SELECT AVG(orderss.total_amount) AS average_order_value
+     FROM orderss;
+
+   
+   
